@@ -1,5 +1,16 @@
 # local-llm-gateway
 
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | Every side project re-implements chat, streaming, embeddings and RAG against a cloud API — with cost, latency and data leaving the machine. |
+| **Solution** | One private, free gateway in front of a local Ollama model: chat + SSE streaming, embeddings, grounded RAG, cache, rate limiting and token budgets behind a single clean API. |
+| **Stack** | Java 21, Spring Boot 3 WebFlux (reactive, non-blocking), Ollama, Docker Compose |
+| **Tests** | `mvn verify` — unit + WireMock integration tests, JaCoCo gate (build fails below 70% line coverage; ~79% at last measure), no GPU/Ollama needed in CI |
+| **Try it** | `docker compose up --build`, then `./examples/demo.sh` |
+
+
 A small, free, fully local LLM gateway built with **Java 21 + Spring Boot 3 (WebFlux)** on top of [Ollama](https://ollama.com). It gives my other personal projects one clean API for voice, multi-agent chat, streaming, embeddings and a tiny in-memory RAG, without sending anything to a cloud provider or paying per token.
 
 This is a personal project I built for my own use, with AI assistance along the way. It favours simple, readable code over cleverness: no database, no message broker, no accounts. Just a gateway in front of a local model.
