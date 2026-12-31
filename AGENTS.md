@@ -31,3 +31,8 @@ regression test. No delivery on red CI.
 ## External free agents
 No payment. Minimal permissions, turn cap, secrets in GitHub only, main review
 before merge. Verify current free quotas at mount time; do not assume.
+## Human-like real E2E gate
+Mandatory before delivery: independent agent/framework tests the real
+artifact with realistic data as a user, asserts expected outcome and
+freshness, attaches evidence. Owner is never the tester. See
+`docs/human-e2e.md`. CI green alone is not delivery.
